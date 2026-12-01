@@ -21,9 +21,8 @@ from ansys.aedt.toolkits.common.backend.api import EDBCommon
 # and specify project settings.
 
 temp_folder = os.path.join(generate_unique_folder_name())
-edb_path = os.path.join(temp_folder, "edb_example.aedb")
-os.makedirs(edb_path, exist_ok=True)
-local_project = download_manager.download_file("edb.def", "toolkits/common", edb_path)
+local_project = download_manager.download_file("edb.def", "toolkits/common/edb_edge_ports.aedb", temp_folder)
+edb_path = os.path.dirname(local_project)
 
 # ## Initialize toolkit
 #
