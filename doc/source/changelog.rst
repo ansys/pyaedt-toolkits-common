@@ -9,6 +9,59 @@ This document contains the release notes for the project.
 
 .. towncrier release notes start
 
+`0.18.0 <https://github.com/ansys-internal/pyaedt-toolkits-common/releases/tag/v0.18.0>`_ - December 02, 2026
+=============================================================================================================
+
+.. tab-set::
+
+
+  .. tab-item:: Dependencies
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Bump the dev-dependencies group with 2 updates
+          - `#537 <https://github.com/ansys-internal/pyaedt-toolkits-common/pull/537>`_
+
+        * - Bump the transitive-dependencies group across 1 directory with 3 updates
+          - `#538 <https://github.com/ansys-internal/pyaedt-toolkits-common/pull/538>`_
+
+        * - Bump the security-updates group across 1 directory with 4 updates
+          - `#539 <https://github.com/ansys-internal/pyaedt-toolkits-common/pull/539>`_
+
+        * - Bump https://github.com/ansys/pre-commit-hooks from v0.8.1 to 0.8.3 in the precommit group
+          - `#541 <https://github.com/ansys-internal/pyaedt-toolkits-common/pull/541>`_
+
+        * - Bump the transitive-dependencies group with 2 updates
+          - `#542 <https://github.com/ansys-internal/pyaedt-toolkits-common/pull/542>`_
+
+
+  .. tab-item:: Maintenance
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Update CHANGELOG for v0.17.0
+          - `#535 <https://github.com/ansys-internal/pyaedt-toolkits-common/pull/535>`_
+
+        * - Bump dev version 0.18.dev0
+          - `#536 <https://github.com/ansys-internal/pyaedt-toolkits-common/pull/536>`_
+
+        * - Bump ansys-tools-visualization-interface, websockets and platformdirs
+          - `#543 <https://github.com/ansys-internal/pyaedt-toolkits-common/pull/543>`_
+
+        * - Add support for Python 3.15 in CI and configuration files
+          - `#544 <https://github.com/ansys-internal/pyaedt-toolkits-common/pull/544>`_
+
+        * - Freeze hook versions in the \`\`.pre-commit-config.yaml\`\` file
+          - `#545 <https://github.com/ansys-internal/pyaedt-toolkits-common/pull/545>`_
+
+        * - Build documentation on the self-hosted Linux runner
+          - `#546 <https://github.com/ansys-internal/pyaedt-toolkits-common/pull/546>`_
+
+
 `0.17.0 <https://github.com/ansys-internal/pyaedt-toolkits-common/releases/tag/v0.17.0>`_ - November 18, 2026
 =============================================================================================================
 
