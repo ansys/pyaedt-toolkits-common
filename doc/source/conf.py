@@ -68,8 +68,48 @@ def check_pandoc_installed(app):
         logger.error("Pandoc was not found, please add it to your path or install pypandoc-binary")
 
 
+def generate_toolkits_rst(app):
+    """Generate the toolkit cards included in the documentation from ``toolkits.yaml``."""
+    import yaml
+
+    source_dir = Path(app.srcdir)
+    toolkits = yaml.safe_load((source_dir / "toolkits.yaml").read_text(encoding="utf-8"))["toolkits"]
+
+    summary = [".. grid:: 1 2 4 4", "    :gutter: 3", ""]
+    details = [".. grid:: 2", ""]
+    for toolkit in toolkits:
+        summary += [
+            f"    .. grid-item-card:: :fa:`{toolkit['icon']}` {toolkit['short_name']}",
+            "        :text-align: center",
+            f"        :link: {toolkit['docs']}",
+            "",
+            f"        {toolkit['tagline']}",
+            "",
+        ]
+        details += [
+            f"    .. grid-item-card:: {toolkit['name']} :fa:`{toolkit['icon']}`",
+            "        :padding: 2 2 2 2",
+            "",
+            f"        {toolkit['description']}",
+            "",
+            f"        `Documentation <{toolkit['docs']}>`__ |",
+            f"        `Source <{toolkit['source']}>`__",
+            "",
+        ]
+
+    output_dir = source_dir / "_generated"
+    output_dir.mkdir(exist_ok=True)
+    for name, lines in (("toolkits_summary.rst", summary), ("toolkits_details.rst", details)):
+        content = "\n".join(lines)
+        output_file = output_dir / name
+        # Only rewrite on change to avoid forcing Sphinx to rebuild the including pages.
+        if not output_file.exists() or output_file.read_text(encoding="utf-8") != content:
+            output_file.write_text(content, encoding="utf-8")
+
+
 def setup(app):
     app.connect("builder-inited", check_pandoc_installed)
+    app.connect("builder-inited", generate_toolkits_rst)
 
 
 os.environ["PYANSYS_VISUALIZER_HTML_BACKEND"] = "true"
@@ -225,6 +265,7 @@ exclude_patterns = [
     "*.txt",
     "conf.py",
     "examples/properties_common/models.py",
+    "_generated",
 ]
 
 # -- Options for LaTeX output ------------------------------------------------

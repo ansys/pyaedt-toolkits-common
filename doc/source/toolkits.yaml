@@ -1,0 +1,55 @@
+# AEDT toolkits built with the PyAEDT Common Toolkit.
+#
+# This file feeds the toolkits section on the home page and the
+# "Toolkits built with this library" page. To list a new toolkit, add an
+# entry below and rebuild the documentation.
+#
+# Fields:
+#   name:        Full toolkit name, shown on the toolkits page.
+#   short_name:  Compact name, shown on the home page cards.
+#   icon:        Font Awesome icon name, without the "fa-" prefix.
+#   tagline:     A few words, shown on the home page cards.
+#   description: One or two sentences, shown on the toolkits page.
+#   docs:        URL of the toolkit documentation.
+#   source:      URL of the toolkit source repository.
+
+toolkits:
+  - name: Antenna Toolkit
+    short_name: Antenna
+    icon: tower-broadcast
+    tagline: Antenna design
+    description: >-
+      Speeds up antenna design in AEDT. You can run it from the AEDT UI, from a
+      Python console, or as a desktop app.
+    docs: https://aedt.antenna.toolkit.docs.pyansys.com
+    source: https://github.com/ansys/pyaedt-toolkits-antenna
+
+  - name: Radar Explorer Toolkit
+    short_name: Radar Explorer
+    icon: satellite-dish
+    tagline: Radar simulations
+    description: >-
+      Creates and analyzes radar simulations, with preprocessing and postprocessing
+      tools for RCS, range profiles, waterfall, and 2D and 3D ISAR.
+    docs: https://aedt.radar.explorer.toolkit.docs.pyansys.com
+    source: https://github.com/ansys/ansys-aedt-toolkits-radar-explorer
+
+  - name: Magnet Segmentation Toolkit
+    short_name: Magnet Segmentation
+    icon: magnet
+    tagline: Motor magnet segmentation
+    description: >-
+      Automates segmentation and skew of interior permanent magnet (IPM) and surface
+      permanent magnet (SPM) motors in AEDT.
+    docs: https://magnet.segmentation.toolkit.docs.pyansys.com
+    source: https://github.com/ansys/magnet-segmentation-toolkit
+
+  - name: Electronic Transformer Toolkit (PyETK)
+    short_name: PyETK
+    icon: bolt
+    tagline: Electronic transformers
+    description: >-
+      Sets up electronic transformer models in AEDT. You can run it inside AEDT or
+      from a Python console.
+    docs: https://etk.docs.pyansys.com
+    source: https://github.com/ansys/ansys-pyetk

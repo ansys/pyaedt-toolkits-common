@@ -59,6 +59,7 @@ doc = [
     "nbsphinx",
     "numpydoc",
     "pypandoc",
+    "pyyaml",
     "recommonmark",
     "Sphinx",
     "sphinx-autobuild",

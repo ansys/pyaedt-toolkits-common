@@ -53,6 +53,20 @@ The PyADT Common Toolkit provides common methods and best practices for creating
 
         Learn how to package your toolkit and its dependencies into a distributable format for the end user.
 
+Toolkits built with this library
+--------------------------------
+
+These AEDT toolkits are built on top of the PyAEDT Common Toolkit.
+
+.. include:: _generated/toolkits_summary.rst
+
+.. button-ref:: toolkits
+    :ref-type: doc
+    :color: primary
+    :outline:
+
+    See all toolkits
+
 .. toctree::
    :hidden:
 
@@ -63,6 +77,7 @@ The PyADT Common Toolkit provides common methods and best practices for creating
    contributing
    changelog
    distributing
+   toolkits
 
 What is this library?
 ---------------------
