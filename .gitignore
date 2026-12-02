@@ -165,3 +165,6 @@ batch.log
 
 .idea/
 .venv/
+
+# Generated from doc/source/toolkits.yaml
+doc/source/_generated/
