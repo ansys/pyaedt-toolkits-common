@@ -31,7 +31,8 @@
 #   OUTPUT_NAME       AppImage file name. Defaults to "<APP_NAME with dashes>-x86_64.AppImage".
 #   IMPORT_CHECK      Extra modules (whitespace separated) that must import after pruning.
 #   KEEP_DISTRIBUTIONS Distributions (whitespace separated) that prune_appdir.sh must keep.
-#   PYTHON_VERSION    Full CPython version from python-appimage. Defaults to 3.14.9.
+#   PYTHON_VERSION    CPython version to bundle, either minor (3.13) to use the latest
+#                     patch published by python-appimage, or full (3.13.17). Defaults to 3.13.
 #   HOST_UID/HOST_GID Owner of the generated files. Defaults to root.
 set -euo pipefail
 
@@ -49,11 +50,27 @@ INSTALL_SPEC="${INSTALL_SPEC:-.}"
 IMPORT_CHECK="${IMPORT_CHECK:-}"
 export KEEP_DISTRIBUTIONS="${KEEP_DISTRIBUTIONS:-}"
 
-PYTHON_FULL_VERSION="${PYTHON_VERSION:-3.14.9}"
+PYTHON_FULL_VERSION="${PYTHON_VERSION:-3.13}"
 PYTHON_VERSION="$(echo "${PYTHON_FULL_VERSION}" | cut -d. -f1,2)"
 PYTHON_TAG="cp${PYTHON_VERSION/./}-cp${PYTHON_VERSION/./}"
 PLATFORM_TAG="manylinux_2_28"
 URUNTIME_VERSION="${URUNTIME_VERSION:-v0.8.5}"
+
+# python-appimage only keeps the latest patch of each minor version, so resolve it.
+if [ "${PYTHON_FULL_VERSION}" = "${PYTHON_VERSION}" ]; then
+    PYTHON_FULL_VERSION="$(
+        curl --fail --location --retry 3 --silent --show-error \
+            ${GITHUB_TOKEN:+--header "Authorization: Bearer ${GITHUB_TOKEN}"} \
+            "https://api.github.com/repos/niess/python-appimage/releases/tags/python${PYTHON_VERSION}" \
+            | grep -o "python${PYTHON_VERSION}\.[0-9]*-${PYTHON_TAG}-${PLATFORM_TAG}_x86_64\.AppImage" \
+            | head -n 1 | sed "s/^python\([0-9.]*\)-.*/\1/"
+    )"
+    if [ -z "${PYTHON_FULL_VERSION}" ]; then
+        echo "No python-appimage build found for Python ${PYTHON_VERSION} and ${PLATFORM_TAG}." >&2
+        exit 1
+    fi
+fi
+echo "Bundling Python ${PYTHON_FULL_VERSION}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "${PROJECT_DIR:-.}" && pwd)"

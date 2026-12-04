@@ -48,9 +48,11 @@ inputs:
     required: false
     default: ''
   python-version:
-    description: Full CPython version published by python-appimage.
+    description: >
+      CPython version to bundle. Use a minor version, such as ``3.13``, to get the
+      latest patch published by python-appimage, or a full version, such as ``3.13.17``.
     required: false
-    default: '3.14.9'
+    default: '3.13'
   artifact-name:
     description: Name of the uploaded artifact. Leave empty to skip the upload.
     required: false
@@ -82,6 +84,7 @@ runs:
         KEEP_DISTRIBUTIONS: ${{ inputs.keep-distributions }}
         OUTPUT_NAME: ${{ inputs.output-name }}
         PYTHON_VERSION: ${{ inputs.python-version }}
+        GITHUB_TOKEN: ${{ github.token }}
       run: |
         set -euo pipefail
         [ -n "${OUTPUT_NAME}" ] || OUTPUT_NAME="${APP_NAME// /-}-x86_64.AppImage"
@@ -89,7 +92,7 @@ runs:
           -v "${GITHUB_WORKSPACE}:/src" -w "/src/${PROJECT_DIR}" \
           -v "${ACTION_PATH}:/appimage:ro" \
           -e APP_ID -e APP_NAME -e APP_COMMENT -e ENTRY_MODULE -e ICON \
-          -e INSTALL_SPEC -e IMPORT_CHECK -e KEEP_DISTRIBUTIONS -e OUTPUT_NAME -e PYTHON_VERSION \
+          -e INSTALL_SPEC -e IMPORT_CHECK -e KEEP_DISTRIBUTIONS -e OUTPUT_NAME -e PYTHON_VERSION -e GITHUB_TOKEN \
           -e OUTPUT_DIR=dist -e APPIMAGE_EXTRACT_AND_RUN=1 \
           -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
           "${BUILD_IMAGE}" bash /appimage/build_appimage.sh

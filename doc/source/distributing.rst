@@ -159,7 +159,8 @@ The ``build-appimage`` action accepts these inputs:
      - Distributions that the pruning step must keep, for example ``tables blosc2`` if your toolkit
        uses HDF5 files.
    * - ``python-version``
-     - Full CPython version to bundle. The default is ``3.14.9``.
+     - CPython version to bundle. The default, ``3.13``, matches the default Python version of PyAEDT
+       and uses the latest patch release. Set a full version, such as ``3.13.17``, to pin the patch.
    * - ``artifact-name``
      - Name of the uploaded workflow artifact. Leave it empty to skip the upload.
 

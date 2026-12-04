@@ -7,7 +7,11 @@ on:
       - '.github/workflows/appimage-actions.yml'
       - 'pyproject.toml'
   workflow_dispatch:
-
+    inputs:
+      python-version:
+        description: CPython version to bundle, for example 3.13 or 3.14.
+        required: false
+        default: '3.13'
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -37,6 +41,7 @@ jobs:
           icon: src/ansys/aedt/toolkits/common/ui/utils/images/files/logo.png
           install-spec: '.[all] ansys-aedt-toolkits-antenna'
           import-check: ansys.aedt.toolkits.antenna.ui.run_frontend skrf
+          python-version: ${{ inputs.python-version || '3.13' }}
           artifact-name: AppImage-actions-test
 
   test-appimage:
