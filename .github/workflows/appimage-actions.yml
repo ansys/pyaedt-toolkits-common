@@ -29,7 +29,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/build-appimage
+      - uses: $/.github/actions/build-appimage
         with:
           app-id: antenna_toolkit
           app-name: Antenna Toolkit
@@ -54,7 +54,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: ./.github/actions/test-appimage
+      - uses: $/.github/actions/test-appimage
         with:
           distribution: ${{ matrix.distribution }}
           window-title: Antenna Wizard
