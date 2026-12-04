@@ -1,0 +1,104 @@
+name: Build AppImage
+description: >
+  Build a portable, FUSE-free Linux AppImage for a PyAEDT toolkit inside the
+  manylinux_2_28 image and upload it as a workflow artifact. Check out the
+  toolkit repository before using this action.
+
+inputs:
+  app-id:
+    description: Lowercase application identifier, for example ``antenna_toolkit``.
+    required: true
+  app-name:
+    description: Display name, for example ``Antenna Toolkit``.
+    required: true
+  entry-module:
+    description: Module run with ``python -m`` when the AppImage starts.
+    required: true
+  icon:
+    description: PNG icon path, relative to ``project-dir``.
+    required: true
+  app-comment:
+    description: Desktop entry comment. Defaults to ``Ansys AEDT <app-name>``.
+    required: false
+    default: ''
+  project-dir:
+    description: Toolkit project directory, relative to the workspace.
+    required: false
+    default: '.'
+  install-spec:
+    description: >
+      Space-separated requirements to install, relative to ``project-dir``.
+      Use ``.[extra]`` to install optional dependencies.
+    required: false
+    default: '.'
+  import-check:
+    description: >
+      Whitespace-separated modules that must still import after pruning, in
+      addition to the entry module and the common toolkit UI stack.
+    required: false
+    default: ''
+  keep-distributions:
+    description: >
+      Whitespace-separated distributions that must not be pruned, for example
+      ``tables blosc2``.
+    required: false
+    default: ''
+  output-name:
+    description: AppImage file name. Defaults to ``<app-name with dashes>-x86_64.AppImage``.
+    required: false
+    default: ''
+  python-version:
+    description: Full CPython version published by python-appimage.
+    required: false
+    default: '3.14.9'
+  artifact-name:
+    description: Name of the uploaded artifact. Leave empty to skip the upload.
+    required: false
+    default: ''
+
+outputs:
+  appimage:
+    description: Path of the AppImage, relative to the workspace.
+    value: ${{ steps.build.outputs.appimage }}
+
+runs:
+  using: composite
+  steps:
+    - name: Build AppImage in manylinux_2_28
+      id: build
+      shell: bash
+      env:
+        # Build against glibc 2.28 so the AppImage runs on RHEL/Rocky 8 and later.
+        BUILD_IMAGE: quay.io/pypa/manylinux_2_28_x86_64@sha256:13fcfc34ebda190dc5781b8abef30bb4ebd41b947cc9e48af93a21ce73492fd4
+        ACTION_PATH: ${{ github.action_path }}
+        APP_ID: ${{ inputs.app-id }}
+        APP_NAME: ${{ inputs.app-name }}
+        APP_COMMENT: ${{ inputs.app-comment }}
+        ENTRY_MODULE: ${{ inputs.entry-module }}
+        ICON: ${{ inputs.icon }}
+        PROJECT_DIR: ${{ inputs.project-dir }}
+        INSTALL_SPEC: ${{ inputs.install-spec }}
+        IMPORT_CHECK: ${{ inputs.import-check }}
+        KEEP_DISTRIBUTIONS: ${{ inputs.keep-distributions }}
+        OUTPUT_NAME: ${{ inputs.output-name }}
+        PYTHON_VERSION: ${{ inputs.python-version }}
+      run: |
+        set -euo pipefail
+        [ -n "${OUTPUT_NAME}" ] || OUTPUT_NAME="${APP_NAME// /-}-x86_64.AppImage"
+        docker run --rm \
+          -v "${GITHUB_WORKSPACE}:/src" -w "/src/${PROJECT_DIR}" \
+          -v "${ACTION_PATH}:/appimage:ro" \
+          -e APP_ID -e APP_NAME -e APP_COMMENT -e ENTRY_MODULE -e ICON \
+          -e INSTALL_SPEC -e IMPORT_CHECK -e KEEP_DISTRIBUTIONS -e OUTPUT_NAME -e PYTHON_VERSION \
+          -e OUTPUT_DIR=dist -e APPIMAGE_EXTRACT_AND_RUN=1 \
+          -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
+          "${BUILD_IMAGE}" bash /appimage/build_appimage.sh
+        echo "appimage=${PROJECT_DIR%/}/dist/${OUTPUT_NAME}" >> "${GITHUB_OUTPUT}"
+
+    - name: Upload AppImage
+      if: inputs.artifact-name != ''
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ steps.build.outputs.appimage }}
+        if-no-files-found: error
