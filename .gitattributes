@@ -1,3 +1,4 @@
 * text=auto !eol
 *.sh         eol=lf
 *.bat        eol=crlf
+.github/actions/build-appimage/AppRun eol=lf
