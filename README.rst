@@ -33,7 +33,6 @@ PyAEDT Common Toolkit
    :target: https://github.com/psf/black
    :alt: black
 
-.. reuse_start
 
 The **PyAEDT Common Toolkit** provides reusable backend, user-interface, and REST API
 components for building consistent `Ansys Electronics Desktop
