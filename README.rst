@@ -1,7 +1,11 @@
+.. image:: https://raw.githubusercontent.com/ansys/pyaedt-toolkits-common/main/doc/source/_static/banner.svg
+   :alt: PyAEDT Common Toolkit: build consistent AEDT applications with reusable backend, UI, and REST API components.
+   :width: 100%
+
 PyAEDT Common Toolkit
 =====================
 
-|pyansys| |pypi| |PyPIact| |PythonVersion| |GH-CI| |coverage| |MIT|  |black| |deepwiki|
+|pyansys| |pypi| |PyPIact| |PythonVersion| |Nightly| |coverage| |MIT|  |black|
 
 .. |pyansys| image:: https://img.shields.io/badge/Py-Ansys-ffc107.svg?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABDklEQVQ4jWNgoDfg5mD8vE7q/3bpVyskbW0sMRUwofHD7Dh5OBkZGBgW7/3W2tZpa2tLQEOyOzeEsfumlK2tbVpaGj4N6jIs1lpsDAwMJ278sveMY2BgCA0NFRISwqkhyQ1q/Nyd3zg4OBgYGNjZ2ePi4rB5loGBhZnhxTLJ/9ulv26Q4uVk1NXV/f///////69du4Zdg78lx//t0v+3S88rFISInD59GqIH2esIJ8G9O2/XVwhjzpw5EAam1xkkBJn/bJX+v1365hxxuCAfH9+3b9/+////48cPuNehNsS7cDEzMTAwMMzb+Q2u4dOnT2vWrMHu9ZtzxP9vl/69RVpCkBlZ3N7enoDXBwEAAA+YYitOilMVAAAAAElFTkSuQmCC
    :target: https://docs.pyansys.com/
@@ -16,8 +20,8 @@ PyAEDT Common Toolkit
 .. |PythonVersion| image:: https://img.shields.io/badge/python-3.12+-blue.svg
    :target: https://www.python.org/downloads/
 
-.. |GH-CI| image:: https://github.com/ansys/pyaedt-toolkits-common/actions/workflows/ci-pr.yml/badge.svg
-   :target: https://github.com/ansys/pyaedt-toolkits-common/actions/workflows/ci-pr.yml
+.. |Nightly| image:: https://github.com/ansys/pyaedt-toolkits-common/actions/workflows/nightly-test.yml/badge.svg
+   :target: https://github.com/ansys/pyaedt-toolkits-common/actions/workflows/nightly-test.yml
 
 .. |coverage| image:: https://codecov.io/gh/ansys/pyaedt-toolkits-common/branch/main/graph/badge.svg
    :target: https://codecov.io/gh/ansys/pyaedt-toolkits-common
@@ -26,44 +30,78 @@ PyAEDT Common Toolkit
    :target: https://opensource.org/licenses/MIT
 
 .. |black| image:: https://img.shields.io/badge/code%20style-black-000000.svg?style=flat
-  :target: https://github.com/psf/black
-  :alt: black
+   :target: https://github.com/psf/black
+   :alt: black
 
-.. |deepwiki| image:: https://deepwiki.com/badge.svg
-   :target: https://deepwiki.com/ansys/pyaedt-toolkits-common
 
-The PyAEDT Common Toolkit provides common methods for creating an Ansys Electronics Desktop (AEDT) toolkit.
+The **PyAEDT Common Toolkit** provides reusable backend, user-interface, and REST API
+components for building consistent `Ansys Electronics Desktop
+<https://www.ansys.com/products/electronics>`_ (AEDT) toolkits. Use it to
+connect to AEDT, expose toolkit operations, build desktop interfaces, and
+standardize common workflows across applications. It requires AEDT 2023 R2 or
+later and also supports the AEDT Student Version for 2023 R2 or later.
 
-A common toolkit library can bring numerous advantages in the creation and development of toolkits,
-including enhancing efficiency, consistency, and collaboration.
+.. list-table::
+   :widths: 50 50
 
-The PyAEDT Common Toolkit has two main parts: a backend and a User Interface (UI).
+   * - .. image:: https://raw.githubusercontent.com/ansys/pyaedt-toolkits-common/main/doc/source/_static/toolkit_architecture.png
+          :alt: Common toolkit architecture showing the backend, REST API, and user interface
 
-- The backend has some common methods for controlling an AEDT session and also a
-  REST API based on `Flask <https://flask.palletsprojects.com/en/2.3.x/>`_.
+       **Connect the backend and UI**
+     - .. image:: https://raw.githubusercontent.com/ansys/pyaedt-toolkits-common/main/doc/source/_static/user_interface.png
+          :alt: Common toolkit desktop user interface layout
 
-- The UI consists of some common methods for creating a desktop app based on
-  `Pyside6 <https://doc.qt.io/qtforpython-6/quickstart.html>`_.
+       **Build consistent desktop applications**
+   * - .. image:: https://raw.githubusercontent.com/ansys/pyaedt-toolkits-common/main/doc/source/_static/rest_methods.png
+          :alt: REST API methods for a common toolkit
 
-Requirements
-~~~~~~~~~~~~
-In addition to the runtime dependencies listed in
-`Installation <https://aedt.common.toolkit.docs.pyansys.com/version/dev/getting_started/installation.html>`_,
-the PyAEDT Common Toolkit requires AEDT 2023 R2 or later. This toolkit also supports the AEDT Student
-Version for 2023 R2 or later.
+       **Expose a REST API**
+     - .. image:: https://raw.githubusercontent.com/ansys/pyaedt-toolkits-common/main/doc/source/_static/console.png
+          :alt: PyAEDT console connected to an AEDT session
+
+       **Automate AEDT from Python**
+
+Get started
+~~~~~~~~~~~
+
+Install from PyPI
+-----------------
+
+Install the backend methods with `uv <https://docs.astral.sh/uv/>`_ or ``pip``:
+
+.. code:: bash
+
+   uv pip install ansys-aedt-toolkits-common
+
+To install the backend and UI methods, include the ``all`` extra:
+
+.. code:: bash
+
+   uv pip install "ansys-aedt-toolkits-common[all]"
+
+Run from source
+---------------
+
+To modify the toolkit or use the examples, clone the repository and let
+`uv <https://docs.astral.sh/uv/>`_ create the ``.venv`` virtual environment
+with the development dependencies:
+
+.. code:: bash
+
+   git clone https://github.com/ansys/pyaedt-toolkits-common
+   cd pyaedt-toolkits-common
+   uv sync --group dev
+
+See the `documentation <https://aedt.common.toolkit.docs.pyansys.com/version/stable/index.html>`_
+for the installation guide, architecture, examples, and backend and UI API
+references. The `example toolkit <https://aedt.common.toolkit.docs.pyansys.com/version/stable/getting_started/example_toolkit.html>`_
+shows how to use the common components in a complete AEDT application.
 
 Documentation and issues
 ~~~~~~~~~~~~~~~~~~~~~~~~
-Documentation for the latest stable release is hosted at
-`PyAEDT Common Toolkit documentation <https://aedt.common.toolkit.docs.pyansys.com/version/stable/index.html>`_.
-
-In the upper right corner of the documentation's title bar, there is an option for switching from
-viewing the documentation for the latest stable release to viewing the documentation for the
-development version or previously released versions.
-
-On the `PyAEDT Common Toolkit Issues <https://github.com/ansys/pyaedt-toolkits-common/issues>`_ page, you can
-create issues to report bugs and request new features. On the `Discussions <https://discuss.ansys.com/>`_
-page on the Ansys Developer portal, you can post questions, share ideas, and get community feedback.
+On the `Issues <https://github.com/ansys/pyaedt-toolkits-common/issues>`_ page,
+you can report bugs and request features. You can also ask questions and share
+ideas on the `Ansys Developer forum <https://discuss.ansys.com/>`_.
 
 License
 ~~~~~~~
