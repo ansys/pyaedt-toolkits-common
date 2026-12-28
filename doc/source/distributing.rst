@@ -33,7 +33,7 @@ Usually the NSIS is located at ``C:\Program Files (x86)\NSIS``.
     choco install nsis -y
 
 4. Install PyInstaller
-PyInstaller bundles a Python application and all its dependencies into a single package.
+This tool bundles a Python application and all its dependencies into a single package.
 The user can run the packaged app without installing a Python interpreter or any modules.
 
 This step requires the toolkit TOML file to have a section called ``freeze`` in ``[project.optional-dependencies]``.

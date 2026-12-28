@@ -39,7 +39,7 @@ your repository (for example on a code push or when publishing a package)
 
 The core piece that defines how to run GitHub Actions is the .yml file.
 The .yml file it’s a configuration file that tells GitHub which steps to run and the sequence
-they need to be run. It’s the core of the project CI/CD pipeline pipeline.
+they need to be run. It’s the core of the project CI/CD pipeline.
 Usually it’s found in: .github /workflows/ci ci-cd.yml.
 
 Why .yml and GitHub Actions are important?
