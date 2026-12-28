@@ -1,0 +1,73 @@
+name: Test AppImage
+description: >
+  Run a toolkit AppImage without FUSE on a minimal Linux distribution and check
+  that its main window opens. Only an X server, Mesa, fontconfig and dbus are
+  installed, so everything else Qt needs must come from the AppImage.
+
+inputs:
+  distribution:
+    description: >
+      Target distribution. One of ``ubuntu-22.04``, ``ubuntu-24.04``,
+      ``debian-12``, ``rocky-8``, ``rocky-9`` or ``fedora-43``.
+    required: true
+  window-title:
+    description: Text in the main window title, for example ``Antenna Wizard``.
+    required: true
+  artifact-name:
+    description: Artifact that contains the AppImage. Leave empty to use the ``appimage`` path instead.
+    required: false
+    default: ''
+  appimage:
+    description: >
+      AppImage path, relative to the workspace. Used only when
+      ``artifact-name`` is empty.
+    required: false
+    default: ''
+  timeout:
+    description: Seconds to wait for the main window.
+    required: false
+    default: '120'
+
+runs:
+  using: composite
+  steps:
+    - name: Download AppImage
+      if: inputs.artifact-name != ''
+      uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: appimage-under-test
+
+    - name: Run the AppImage without FUSE on ${{ inputs.distribution }}
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        DISTRIBUTION: ${{ inputs.distribution }}
+        WINDOW_TITLE: ${{ inputs.window-title }}
+        ARTIFACT_NAME: ${{ inputs.artifact-name }}
+        APPIMAGE: ${{ inputs.appimage }}
+        TIMEOUT: ${{ inputs.timeout }}
+      run: |
+        set -euo pipefail
+        case "${DISTRIBUTION}" in
+          ubuntu-22.04) image="ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb" ;;
+          ubuntu-24.04) image="ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391" ;;
+          debian-12) image="debian:12@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75" ;;
+          rocky-8) image="rockylinux/rockylinux:8@sha256:e8a49c5403b687db05d4d67333fa45808fbe74f36e683cec7abb1f7d0f2338c6" ;;
+          rocky-9) image="rockylinux/rockylinux:9@sha256:bb5755f96bec05ff26165e779ec843d7167544be9e50770508f307019a6d05c4" ;;
+          fedora-43) image="fedora:43@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5" ;;
+          *) echo "Unsupported distribution: ${DISTRIBUTION}" >&2; exit 1 ;;
+        esac
+
+        if [ -n "${ARTIFACT_NAME}" ]; then
+          APPIMAGE="$(find appimage-under-test -name '*.AppImage' | head -n 1)"
+        fi
+        if [ ! -f "${APPIMAGE}" ]; then
+          echo "AppImage not found: '${APPIMAGE}'" >&2
+          exit 1
+        fi
+
+        docker run --rm \
+          -v "$(readlink -f "${APPIMAGE}"):/test/app.AppImage:ro" \
+          -v "${ACTION_PATH}:/appimage:ro" \
+          "${image}" bash /appimage/smoke_test.sh /test/app.AppImage "${WINDOW_TITLE}" "${TIMEOUT}"

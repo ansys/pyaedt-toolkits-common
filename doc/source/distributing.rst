@@ -73,5 +73,108 @@ In simple terms ``setup.nsi`` contains instructions and by running:
 
 NSIS turns these instructions into a standalone installer program.
 
+How to distribute in Linux
+--------------------------
+On Linux, the toolkit is distributed as a single AppImage file. The AppImage bundles a relocatable
+CPython and every dependency, so the end user downloads one file, makes it executable and runs it.
+It does not need an installation, administrator privileges or ``libfuse2``. When FUSE is not available,
+the AppImage extracts itself to a temporary directory and runs from there.
+
+The AppImage is built inside the ``manylinux_2_28`` image, so it runs on any distribution with glibc 2.28
+or later, such as Ubuntu 20.04+, Debian 11+, Red Hat Enterprise Linux and Rocky Linux 8+, Fedora and
+openSUSE Leap 15.4+.
+
+The PyAEDT Common Toolkit provides two composite GitHub actions that contain all the build logic:
+
+- ``build-appimage`` installs the toolkit in a bundled CPython, copies the Qt system libraries that
+  are not guaranteed on a desktop system, removes the dependencies that toolkits never load, checks that the
+  toolkit still imports and packs the AppImage with the FUSE-free ``uruntime`` runtime.
+- ``test-appimage`` runs the AppImage on a minimal distribution without FUSE and checks that the
+  main window opens.
+
+Your toolkit only needs a PNG icon and these two jobs in its workflow:
+
+.. code:: yaml
+
+    build-application-linux:
+      name: Build Application - Linux AppImage
+      runs-on: ubuntu-latest
+      permissions:
+        contents: read
+      steps:
+        - uses: actions/checkout@v7
+          with:
+            persist-credentials: false
+
+        - uses: ansys/pyaedt-toolkits-common/.github/actions/build-appimage@<tag or SHA>
+          with:
+            app-id: antenna_toolkit
+            app-name: Antenna Toolkit
+            entry-module: ansys.aedt.toolkits.antenna.run_toolkit
+            icon: installer/assets/antenna.png
+            import-check: ansys.aedt.toolkits.antenna.ui.run_frontend skrf
+            artifact-name: Antenna-Toolkit-AppImage
+
+    test-application-linux:
+      name: Test AppImage - ${{ matrix.distribution }}
+      runs-on: ubuntu-latest
+      needs: build-application-linux
+      permissions:
+        contents: read
+      strategy:
+        fail-fast: false
+        matrix:
+          distribution: [ubuntu-22.04, ubuntu-24.04, debian-12, rocky-8, rocky-9, fedora-43]
+      steps:
+        - uses: ansys/pyaedt-toolkits-common/.github/actions/test-appimage@<tag or SHA>
+          with:
+            distribution: ${{ matrix.distribution }}
+            window-title: Antenna Wizard
+            artifact-name: Antenna-Toolkit-AppImage
+
+The ``build-appimage`` action accepts these inputs:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Input
+     - Description
+   * - ``app-id``
+     - Lowercase application identifier. It names the desktop entry and the icon.
+   * - ``app-name``
+     - Display name. The AppImage is named ``<app-name with dashes>-x86_64.AppImage`` unless
+       you set ``output-name``. Keep this name stable so that
+       ``releases/latest/download/<file name>`` links keep working.
+   * - ``entry-module``
+     - Module run with ``python -m`` when the AppImage starts.
+   * - ``icon``
+     - PNG icon path, relative to ``project-dir``.
+   * - ``install-spec``
+     - Requirements to install. The default, ``.``, installs the toolkit from the checkout.
+   * - ``import-check``
+     - Extra modules that must import after the AppImage is pruned. The entry module and the common
+       toolkit UI stack are always checked.
+   * - ``keep-distributions``
+     - Distributions that the pruning step must keep, for example ``tables blosc2`` if your toolkit
+       uses HDF5 files.
+   * - ``python-version``
+     - CPython version to bundle. The default, ``3.13``, matches the default Python version of PyAEDT
+       and uses the latest patch release. Set a full version, such as ``3.13.17``, to pin the patch.
+   * - ``artifact-name``
+     - Name of the uploaded workflow artifact. Leave it empty to skip the upload.
+
+To build the AppImage locally, run the build script from the toolkit repository root inside the
+``manylinux_2_28`` image:
+
+.. code:: bash
+
+    docker run --rm -v "$PWD:/src" -w /src \
+        -v /path/to/pyaedt-toolkits-common/.github/actions/build-appimage:/appimage:ro \
+        -e APP_ID=antenna_toolkit -e APP_NAME="Antenna Toolkit" \
+        -e ENTRY_MODULE=ansys.aedt.toolkits.antenna.run_toolkit \
+        -e ICON=installer/assets/antenna.png -e APPIMAGE_EXTRACT_AND_RUN=1 \
+        quay.io/pypa/manylinux_2_28_x86_64 bash /appimage/build_appimage.sh
+
 .. _frozen_spec: https://github.com/ansys/pyaedt-toolkits-antenna/blob/main/frozen.spec
 .. _setup_nsi: https://github.com/ansys/pyaedt-toolkits-antenna/blob/main/setup.nsi

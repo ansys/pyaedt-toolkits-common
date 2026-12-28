@@ -47,3 +47,5 @@ Nullsoft
 Scriptable
 Streamlit
 synopsys
+glibc
+AppImage
