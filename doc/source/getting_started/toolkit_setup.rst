@@ -43,7 +43,7 @@ they need to be run. It’s the core of the project CI/CD pipeline.
 Usually it’s found in: .github /workflows/ci ci-cd.yml.
 
 Why .yml and GitHub Actions are important?
-They make the process repeatable, automated, standardized and collaborative.
+They make the process repeatable, automated, standardized, and collaborative.
 
 .. image:: ../_static/yml_github.png
   :width: 600
@@ -80,8 +80,8 @@ Runners
 
 In GitHub Actions, a runner is the machine that executes your workflow steps. In a
 .yml, ``runs-on: ubuntu-latest/windows-latest`` means “use a runner with
-Ubuntu/Windows installed” or ``runs-on: self-hosted`` means “use a runner that I setup
-myself”.
+Ubuntu/Windows installed” or ``runs-on: self-hosted`` means “use a runner that is configured
+for your project”.
 
 In a .yml file, ``runs-on`` tells the system what kind of machine (runner) should execute
 the job.

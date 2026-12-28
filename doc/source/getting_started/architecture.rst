@@ -122,7 +122,7 @@ The repository for the PyAEDT Common Toolkit is structured as follows:
 - `doc <https://github.com/ansys/pyaedt-toolkits-common/tree/main/doc>`_: Documentation structure.
 
 - `common <https://github.com/ansys/pyaedt-toolkits-common/tree/main/src/ansys/aedt/toolkits/common>`_:
-  Toolkit code, split into backend and UI.
+  The toolkit code is split between the backend and UI.
 
   - `backend <https://github.com/ansys/pyaedt-toolkits-common/tree/main/src/ansys/aedt/toolkits/common/backend>`_:
      Non-user-facing part of the toolkit for handling requests and preparing data for the UI. Key files include:
@@ -162,7 +162,7 @@ The UI sends HTTP requests to retrieve data, while the backend returns appropria
 
 These operations are tied to a timeout (set to 30 seconds by default) to prevent hanging requests,
 which could be exploited to cause denial of service (DoS) conditions (for more information, see
-`here <https://bandit.readthedocs.io/en/latest/plugins/b113_request_without_timeout.html>`_).
+`the Bandit documentation <https://bandit.readthedocs.io/en/latest/plugins/b113_request_without_timeout.html>`_).
 Users can adjust this timeout (expressed in seconds) by setting the environment variable
 ``PYAEDT_TOOLKIT_REQUESTS_TIMEOUT`` and assigning it a value higher than the default, for example
 for a Windows user:

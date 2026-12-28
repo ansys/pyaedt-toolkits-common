@@ -99,16 +99,16 @@ Interoperability
 ~~~~~~~~~~~~~~~~
 
 With a common framework, different AEDT toolkits become more interoperable.
-Developers can create tools that seamlessly integrate with existing toolkits, promoting a modular
-and extensible ecosystem.
+Developers can create tools that seamlessly integrate with existing toolkits.
+This promotes a modular and extensible ecosystem.
 This interoperability is crucial for users who may need functionalities from multiple toolkits in their workflows.
 
 Reuse code
 ~~~~~~~~~~
 
 A common toolkit framework encourages the reuse of code components across different toolkits.
-Developers can leverage existing modules, functions, and libraries, saving time and effort in creating similar
-functionalities from scratch. This promotes a more efficient development process and reduces redundancy.
+Developers can leverage existing modules, functions, and libraries to save time and effort when creating
+similar functionalities from scratch. This promotes a more efficient development process and reduces redundancy.
 
 Maintain
 ~~~~~~~~

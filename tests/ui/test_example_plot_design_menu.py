@@ -66,10 +66,14 @@ def test_plot_design_menu_setup_and_button_click(mock_log, mock_get, patched_win
     windows = ApplicationWindow()
     qtbot.mouseClick(windows.plot_design_menu.plot_design_button, Qt.LeftButton)
 
-    # Wait for the geometry thread to finish and then check the post request
-    get_model_thread = windows.plot_design_menu.get_model_thread
-    with qtbot.waitSignal(get_model_thread.finished_signal, timeout=1000):
-        pass
+    # The mocked backend can finish before a signal waiter is registered.
+    qtbot.waitUntil(
+        lambda: (
+            windows.plot_design_menu.get_model_thread is not None
+            and not windows.plot_design_menu.get_model_thread.isRunning()
+        ),
+        timeout=1000,
+    )
 
     args, kwargs = mock_get.call_args
     assert args[0] == f"{DEFAULT_URL}/get_aedt_model"
