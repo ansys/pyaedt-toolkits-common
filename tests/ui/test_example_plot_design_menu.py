@@ -66,13 +66,13 @@ def test_plot_design_menu_setup_and_button_click(mock_log, mock_get, patched_win
     windows = ApplicationWindow()
     qtbot.mouseClick(windows.plot_design_menu.plot_design_button, Qt.LeftButton)
 
-    # The mocked backend can finish before a signal waiter is registered.
+    # Wait for the GUI completion handler, which may run after the worker finishes.
     qtbot.waitUntil(
-        lambda: (
-            windows.plot_design_menu.get_model_thread is not None
-            and not windows.plot_design_menu.get_model_thread.isRunning()
+        lambda: any(
+            "Model exported." in call.args[0]
+            for call in mock_log.call_args_list
         ),
-        timeout=1000,
+        timeout=2000,
     )
 
     args, kwargs = mock_get.call_args
