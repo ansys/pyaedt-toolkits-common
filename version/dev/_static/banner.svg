@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title description">
+  <title id="title">PyAEDT Common Toolkit</title>
+  <desc id="description">Reusable backend, REST API and user interface components for building Ansys Electronics Desktop toolkits.</desc>
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb71b"/>
+      <stop offset="1" stop-color="#f28c28"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="300" rx="12" fill="#0d1117"/>
+  <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace">
+    <text x="40" y="82" font-size="38" fill="#e6edf3"><tspan fill="#ffb71b">&gt;</tspan> pyaedt-common</text>
+    <text x="40" y="115" font-size="16" fill="#8b949e">build consistent AEDT toolkits from reusable components</text>
+    <text x="40" y="166" font-size="17" fill="#e6edf3">/components</text>
+    <text x="44" y="201" font-size="16" fill="#8b949e">├─</text><circle cx="80" cy="196" r="5" fill="#7ee787"/>
+    <text x="94" y="201" font-size="16" fill="#e6edf3">backend</text><text x="205" y="201" font-size="16" fill="#8b949e">AEDT sessions and common APIs</text>
+    <text x="44" y="229" font-size="16" fill="#8b949e">├─</text><circle cx="80" cy="224" r="5" fill="#d2a8ff"/>
+    <text x="94" y="229" font-size="16" fill="#e6edf3">interface</text><text x="205" y="229" font-size="16" fill="#8b949e">desktop UI and reusable widgets</text>
+    <text x="44" y="257" font-size="16" fill="#8b949e">└─</text><circle cx="80" cy="252" r="5" fill="#ffb71b"/>
+    <text x="94" y="257" font-size="16" fill="#e6edf3">rest</text><text x="205" y="257" font-size="16" fill="#8b949e">local or remote toolkit services</text>
+  </g>
+  <g transform="translate(930 150)" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="112" fill="#ffb71b" opacity=".12" filter="url(#glow)"/>
+    <circle r="108" fill="none" stroke="#3fb950" stroke-opacity=".5" stroke-dasharray="5 9">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+    </circle>
+    <path d="M-72-45H72M-72 0H72M-72 45H72M-45-72V72M0-72V72M45-72V72" stroke="#30363d"/>
+    <path d="M-72-45L0-82L72-45L72 45L0 82L-72 45Z" fill="none" stroke="url(#accent)" stroke-width="4"/>
+    <path d="M0-82V82M-72-45L72 45M-72 45L72-45" stroke="#ffb71b" stroke-width="2" opacity=".8"/>
+    <circle cx="-72" cy="-45" r="8" fill="#7ee787">
+      <animate attributeName="opacity" values="1;.35;1" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="72" cy="-45" r="8" fill="#d2a8ff">
+      <animate attributeName="opacity" values=".35;1;.35" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="82" r="8" fill="#ffb71b">
+      <animate attributeName="opacity" values=".45;1;.45" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="10" fill="#e6edf3"/>
+  </g>
+</svg>
